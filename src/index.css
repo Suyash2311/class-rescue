@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Custom ClassRescue Warm-Stone / Carbon / Teal palette */
+  --color-canvas: var(--cr-canvas);
+  --color-surface: var(--cr-surface);
+  --color-surface-subtle: var(--cr-surface-subtle);
+  --color-line: var(--cr-border);
+  --color-ink: var(--cr-ink);
+  --color-ink-secondary: var(--cr-ink-secondary);
+  --color-ink-muted: var(--cr-ink-muted);
+  --color-brand: var(--cr-accent);
+  --color-brand-hover: var(--cr-accent-hover);
+  --color-brand-soft: var(--cr-accent-soft);
+  --color-brand-line: var(--cr-accent-line);
+}
+
+:root {
+  color-scheme: light;
+  --cr-canvas: #F7F6F2;
+  --cr-surface: #FFFFFF;
+  --cr-surface-subtle: #F2F0EA;
+  --cr-border: #E4E1DA;
+  --cr-ink: #18181B;
+  --cr-ink-secondary: #52525B;
+  --cr-ink-muted: #71717A;
+  --cr-accent: #0F766E;
+  --cr-accent-hover: #0D5F58;
+  --cr-accent-soft: #E6F4F2;
+  --cr-accent-line: #99D5CD;
+  --cr-highlight-from: rgba(15, 118, 110, 0.14);
+  --cr-highlight-to: rgba(15, 118, 110, 0.055);
+  --cr-backdrop: rgba(24, 24, 27, 0.45);
+  --cr-scrollbar: #CFCBC1;
+  --cr-scrollbar-hover: #A8A297;
+}
+
+html.dark {
+  color-scheme: dark;
+  --cr-canvas: #0B0E14;
+  --cr-surface: #141923;
+  --cr-surface-subtle: #1A202D;
+  --cr-border: #252D3D;
+  --cr-ink: #F3F4F6;
+  --cr-ink-secondary: #A1A9B8;
+  --cr-ink-muted: #737D91;
+  --cr-accent: #14B8A6;
+  --cr-accent-hover: #2DD4BF;
+  --cr-accent-soft: rgba(20, 184, 166, 0.12);
+  --cr-accent-line: rgba(20, 184, 166, 0.35);
+  --cr-highlight-from: rgba(20, 184, 166, 0.22);
+  --cr-highlight-to: rgba(20, 184, 166, 0.08);
+  --cr-backdrop: rgba(5, 8, 13, 0.72);
+  --cr-scrollbar: #2E374B;
+  --cr-scrollbar-hover: #424E69;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--cr-canvas);
+    color: var(--cr-ink);
+  }
+
+  body {
+    background-color: var(--cr-canvas);
+    color: var(--cr-ink);
+    transition: background-color 180ms ease, color 180ms ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--cr-accent-soft);
+    color: var(--cr-ink);
+  }
+}
+
+/* Native <dialog> styling */
+dialog.app-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: 32rem;
+  width: calc(100% - 2rem);
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.app-dialog::backdrop {
+  background: var(--cr-backdrop);
+  backdrop-filter: blur(5px);
+}
+
+dialog.app-dialog[open] {
+  animation: dialog-in 160ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes highlight-pulse {
+  0% {
+    background-color: var(--cr-highlight-from);
+  }
+  100% {
+    background-color: var(--cr-highlight-to);
+  }
+}
+
+.row-changed {
+  animation: highlight-pulse 900ms ease-out forwards;
+}
+
+/* Refined scrollbars */
+.nice-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.nice-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nice-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--cr-scrollbar);
+  border-radius: 9999px;
+}
+
+.nice-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cr-scrollbar-hover);
+}
